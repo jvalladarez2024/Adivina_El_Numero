@@ -1,0 +1,127 @@
+:root{
+  --bg1: #ffecd2;
+  --bg2: #fcb69f;
+  --card: #ffffff;
+  --primary: #ff6b6b;
+  :root{
+    --bg1: #ffecd2;
+    --bg2: #fcb69f;
+    --card: #ffffff;
+    --primary: #ff6b6b;
+    --accent: #4ecdc4;
+    --muted: #6c6c6c;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(135deg,var(--bg1),var(--bg2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .container{
+    width:100%;
+    max-width:720px;
+  }
+  .header{ text-align:center; margin-bottom:14px }
+  .header h1{ margin:0; font-size:clamp(24px,5vw,36px); color:#2b2b2b }
+  .subtitle{ margin:6px 0 0; color:var(--muted) }
+
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 6px 18px rgba(0,0,0,.12);
+    display:flex;
+    flex-direction:column;
+  }
+  .game-row{ display:flex; gap:12px; align-items:center; justify-content:center; margin-bottom:12px }
+  input[type=number]{
+    width:140px;
+    padding:14px 12px;
+    font-size:20px;
+    border-radius:12px;
+    border:2px solid #f0f0f0;
+    text-align:center;
+  }
+  button{ padding:12px 16px; border-radius:12px; border:0; font-weight:700; cursor:pointer }
+  .primary{ background:var(--primary); color:white; box-shadow:0 6px 12px rgba(255,107,107,.18) }
+  .secondary{ background:var(--accent); color:white }
+  .ghost{ background:transparent; color:var(--muted); border:1px solid #eee }
+  .feedback{ text-align:center; font-size:18px; padding:8px 6px; margin-bottom:8px; min-height:44px }
+  .stats{ display:flex; gap:12px; justify-content:center; margin-bottom:8px; color:var(--muted) }
+  .stat{ background:#fafafa; padding:8px 12px; border-radius:10px }
+  .controls{ display:flex; gap:10px; justify-content:center; margin-bottom:12px }
+  .history h3{ margin:0 0 6px; font-size:16px }
+  .history ul{ list-style:none; padding:0; margin:0; max-height:140px; overflow:auto }
+  .history li{ background: #fff6f6; margin-bottom:6px; padding:8px 10px; border-radius:8px; font-weight:700 }
+
+  .footer{ text-align:center; margin-top:12px; color:var(--muted) }
+
+  .visually-hidden{ position:absolute!important; height:1px;width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap }
+
+  @media (max-width:480px){
+    input[type=number]{ width:110px; font-size:18px }
+    .game-row{ gap:8px }
+    button{ padding:10px 12px }
+  }
+
+  /* Mobile & Tablet improvements */
+  @media (max-width:900px){
+    .container{ padding:0 12px }
+    .card{ padding:18px; border-radius:14px }
+    .header h1{ font-size:clamp(22px,6vw,30px) }
+    .subtitle{ font-size:14px }
+    .stats{ flex-direction:row; gap:8px; flex-wrap:wrap }
+  }
+
+  @media (max-width:600px){
+    html, body, .container { height: 100%; }
+    body{ padding:8px; }
+    .container{ display:flex; flex-direction:column; justify-content:center; align-items:stretch; min-height:100vh; padding:0 8px; }
+    .card{ padding:16px; box-shadow:0 8px 22px rgba(0,0,0,.14); max-height: calc(100vh - 80px); display:flex; flex-direction:column; }
+    .game-row{ flex-direction:column; gap:10px; align-items:stretch; margin-bottom:8px }
+    input[type=number]{ width:100%; padding:12px; font-size:18px; border-radius:12px }
+    .game-row button.primary{ width:100%; font-size:18px; padding:12px }
+    .controls{ flex-direction:column; gap:8px; margin-bottom:8px; position:sticky; bottom:12px; z-index:6; }
+    .controls::before{ content:''; height:6px; display:block }
+    .controls .secondary, .controls .ghost{ width:100% }
+    /* Make history scroll internally so main controls stay visible */
+    .history{ overflow:auto; flex:1; min-height:0; margin-top:6px }
+    .history-header{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px }
+    .history.collapsed{ display:none }
+    #toggleHistoryBtn{ padding:8px 10px; border-radius:10px }
+    .history ul{ max-height:none }
+    .feedback{ font-size:18px; padding:8px; margin-bottom:6px }
+    button{ touch-action:manipulation }
+    .footer{ font-size:13px; margin-top:8px }
+    /* respect safe area on iOS */
+    .container{ padding-bottom: calc(env(safe-area-inset-bottom) + 12px) }
+  }
+
+  @media (orientation:landscape) and (max-width:900px){
+    .game-row{ flex-direction:row; gap:8px }
+    input[type=number]{ width:40% }
+    .game-row button.primary{ width:auto }
+  }
+
+  /* Confetti styles */
+  .confetti-piece{
+    position:fixed;
+    width:10px; height:14px;
+    top:-20px;
+    opacity:0.95;
+    transform:translateY(0) rotate(0deg);
+    animation:fall 1400ms linear forwards;
+    z-index:9999;
+    pointer-events:none;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(360deg); opacity:1 }
+  }
+
